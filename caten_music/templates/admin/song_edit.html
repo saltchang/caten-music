@@ -187,6 +187,24 @@
 
     </form>
 
+    <h4 class="mt-5">歌譜</h4>
+
+    <form id="form-upload-sheet" action="{{ url_for('download_sheet_bp.upload_sheet', sid=song.sid) }}"
+        method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="return_url" value="{{ return_url }}">
+
+        <div class="form-group">
+            <label class="input-label" for="upload-sheet">上傳新的歌譜（PDF，上限 20 MB，會取代目前的歌譜）</label>
+            <input class="form-control-file" type="file" name="sheet" id="upload-sheet" accept="application/pdf,.pdf" required>
+        </div>
+
+        <a href="{{ url_for('download_sheet_bp.download_sheet', sid=song.sid) }}" target="_blank" rel="noopener"
+            class="form-button btn btn-outline-secondary">查看目前歌譜</a>
+
+        <button class="form-button btn btn-success" type="submit">上傳歌譜</button>
+    </form>
+
     <form id="form-delete-whole-song" class="d-none mt-3" action="" method="POST">
         <button id="delete-submit" class="btn btn-sm btn-danger button-to-delete" type="button">刪除歌曲</button>
     </form>
